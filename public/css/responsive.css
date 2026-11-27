@@ -1,0 +1,64 @@
+/* Responsive overrides are loaded after base styles by the HTML files. */
+@media(max-width:1150px){.hero{gap:40px!important}.hero h1{font-size:48px!important}.nav{gap:13px!important}.nav a{font-size:12px!important}.top-inner{gap:16px!important}.top-inner .brand{max-width:250px!important}.stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}.two-column{grid-template-columns:1fr!important}.content{padding:28px!important}.app-top{padding:15px 28px!important}.feature-grid{gap:16px!important}}
+@media(max-width:900px){.container{width:calc(100% - 40px)!important}.nav{display:none!important;position:absolute;top:86px;left:0;right:0;z-index:20;background:var(--surface);padding:20px;box-shadow:var(--shadow);border-bottom:1px solid var(--line)}.nav.open{display:flex!important;flex-wrap:wrap}.menu-btn{display:inline-grid!important}.hero{padding:45px 0!important;gap:30px!important}.hero h1{font-size:42px!important}.feature-grid{grid-template-columns:repeat(3,1fr)!important}.app-layout{grid-template-columns:1fr!important}.sidebar{position:fixed!important;width:254px;left:0;transform:translateX(-100%);transition:transform .2s}.sidebar.open{transform:translateX(0)}.mobile-scrim.open{display:block!important;position:fixed;inset:0;background:#07122199;z-index:9;border:0;width:100%;height:100%}.auth-wrap{margin:30px 0!important}.auth-main{padding:30px!important}.auth-aside{padding:30px!important}.help-grid{grid-template-columns:1fr!important}}
+@media(max-width:640px){.container{width:calc(100% - 32px)!important}.top-inner{min-height:76px!important}.top-inner .brand{max-width:220px!important}.brand strong{font-size:13px!important}.brand small{font-size:9px!important}.brand img{width:36px!important;height:42px!important}.nav{top:76px!important}.hero{grid-template-columns:1fr!important;padding:36px 0!important}.hero h1{font-size:43px!important}.hero .lead{font-size:16px!important}.flow-head,.flow-body{padding:22px!important}.feature-grid{grid-template-columns:1fr 1fr!important;gap:20px!important}.feature-section{padding:32px 0!important}.footer .container{display:block!important}.footer-links{margin-top:18px!important}.auth-wrap{display:block!important;margin:25px 0 40px!important}.auth-aside{padding:25px!important;gap:10px!important}.auth-aside h2{font-size:27px!important;margin-bottom:10px!important}.auth-aside .brand,.auth-aside .aside-bottom{display:none!important}.auth-aside p{margin:0!important;font-size:13px!important}.auth-main{padding:26px 22px!important}.auth-main h1{font-size:25px!important}.form-grid{grid-template-columns:1fr!important}.span-2{grid-column:auto!important}.app-top{padding:14px 16px!important;min-height:68px!important}.app-top .breadcrumb{display:none!important}.content{padding:24px 16px!important}.page-heading{display:block!important}.page-heading .actions{margin-top:15px!important}.page-heading h1{font-size:25px!important}.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}.stat{padding:17px!important}.stat .value{font-size:27px!important}.greeting-banner{padding:21px!important}.greeting-banner .btn{display:none!important}.card-header{padding:18px!important}.toolbar{padding:16px!important}.toolbar input,.toolbar select{width:100%!important;flex:auto!important}.form-card,.card.pad{padding:22px!important}.detail-grid{gap:17px!important}.detail-grid dd{font-size:13px!important}.dialog-body{padding:20px!important}.notification{padding:17px!important;gap:10px!important;flex-wrap:wrap}.notification .message{min-width:65%!important}.pagination{padding:16px!important;flex-wrap:wrap}.mini-grid{grid-template-columns:1fr!important}.profile-top{align-items:flex-start!important}.help-layout{margin:30px auto!important}.help-layout h1{font-size:31px!important}.role-chip{display:none!important}.form-options{align-items:flex-start!important}.footer p{overflow-wrap:anywhere}}
+
+/* V2: shared wide-logo header and centered college name */
+.topbar{position:relative}
+.topbar .top-inner{display:grid!important;grid-template-columns:190px minmax(0,1fr) 190px;gap:0 16px!important;min-height:0!important;padding:12px 0 0!important}
+.header-logo{display:block;width:180px;max-width:100%;grid-column:1;grid-row:1;background:white;border-radius:6px}
+.header-logo img{display:block;width:100%;height:auto}
+.header-college{grid-column:2;grid-row:1;text-align:center;min-width:0}
+.header-college strong{display:block;font-size:clamp(16px,1.7vw,24px);font-weight:800;line-height:1.3;text-wrap:balance}
+.header-college small{display:block;margin-top:6px;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.topbar .nav-controls{grid-column:3;grid-row:1;justify-self:end}
+.topbar .nav{grid-column:1/-1;grid-row:2;position:static!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center;flex-wrap:wrap;width:100%;margin:10px 0 0!important;padding:10px 0!important;gap:8px 22px!important;border:0;border-top:1px solid var(--line);background:transparent}
+.topbar .menu-btn{display:none!important}
+.topbar .nav a{font-size:12px!important;padding:4px 0}
+.sidebar{height:100vh!important;height:100dvh!important;box-sizing:border-box;overflow-y:auto!important;overflow-x:hidden;align-self:start;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#617b98 #122943}
+.sidebar>*{flex-shrink:0}.sidebar .brand{flex-direction:column;align-items:flex-start;max-width:100%;gap:10px;padding-bottom:18px}.sidebar .brand img{width:190px!important;max-width:100%;height:auto!important}.sidebar .brand strong{font-size:12px;line-height:1.5}.sidebar .side-bottom{margin-top:auto;padding-top:20px}.role-tabs{flex-wrap:wrap}.role-tabs a{flex:1 1 auto}.app-main{min-width:0}input[type=file]{max-width:100%}
+@media(max-width:900px){.topbar .top-inner{grid-template-columns:140px minmax(0,1fr) 140px}.header-logo{width:140px}}
+@media(max-width:640px){.topbar .top-inner{grid-template-columns:minmax(0,1fr) auto;row-gap:10px!important;padding-bottom:10px!important}.topbar .nav-controls{grid-column:2}.header-college{grid-column:1/-1;grid-row:2}.header-college strong{font-size:16px}.topbar .menu-btn{display:inline-grid!important}.topbar .nav{grid-row:3;display:none!important;margin-top:0!important}.topbar .nav.open{display:flex!important;flex-direction:column!important;align-items:stretch!important}.topbar .nav a{text-align:center;padding:10px}.help-grid{grid-template-columns:1fr!important}}
+
+/* College banner and logout on every signed-in page. */
+.home-college-banner {display:flex;justify-content:center;align-items:center;padding:24px 0 0;}
+.home-college-banner img {display:block;width:100%;max-width:1100px;height:auto;object-fit:contain;background:#fff;border-radius:12px;padding:12px;box-sizing:border-box;}
+.top-logout {white-space:nowrap;flex-shrink:0;}
+.top-actions,.nav-controls {display:flex;align-items:center;gap:10px;}
+@media(max-width:600px){.home-college-banner{padding-top:16px}.home-college-banner img{padding:6px;border-radius:6px}.app-top .breadcrumb{display:none}.top-actions{margin-left:auto}.top-logout{padding:9px 12px}.nav-controls{margin-left:auto}}
+
+/* Shared college banner: original proportions, no duplicate logo or title. */
+.college-header-banner {display:block;width:min(100%,780px);min-width:0;justify-self:center;margin:0 auto;background:#fff;border-radius:6px;overflow:hidden;}
+.college-header-banner img {display:block;width:100%;height:auto;object-fit:contain;}
+.topbar .top-inner {grid-template-columns:minmax(0,1fr) auto!important;gap:10px 16px!important;padding:14px 0 10px!important;}
+.topbar .college-header-banner {grid-column:1/-1;grid-row:1;}
+.topbar .nav {grid-column:1;grid-row:2;margin:0!important;border-top:0!important;}
+.topbar .nav-controls {grid-column:2;grid-row:2;align-self:center;}
+.app-top {display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;gap:12px!important;height:auto!important;}
+.app-top .college-header-banner {grid-column:1/-1;grid-row:1;}
+.app-top > .menu-btn {grid-column:1;grid-row:2;}
+.app-top .breadcrumb {grid-column:2;grid-row:2;min-width:0;}
+.app-top .top-actions {grid-column:3;grid-row:2;justify-self:end;}
+@media(max-width:640px){
+ .topbar .top-inner {grid-template-columns:minmax(0,1fr) auto!important;padding-top:10px!important;}
+ .topbar .nav-controls {grid-column:1/-1;grid-row:2;justify-self:end;}
+ .topbar .nav {grid-column:1/-1;grid-row:3;}
+ .college-header-banner {border-radius:3px;}
+ .app-top {padding:12px 16px!important;}
+ .app-top .breadcrumb {display:none;}
+ .app-top .top-actions {gap:8px;}
+ .app-top .role-chip {display:none;}
+}
+
+/* Home-only masthead: college banner left, portal title right. */
+.home-masthead {grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:minmax(0,2.15fr) minmax(220px,1fr);align-items:center;gap:28px;width:100%;}
+.topbar .home-masthead .college-header-banner {grid-column:1;grid-row:1;justify-self:start;margin:0;width:100%;max-width:780px;}
+.home-portal-title {grid-column:2;grid-row:1;margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(23px,2.4vw,34px);font-weight:500;line-height:1.2;letter-spacing:-.025em;color:var(--text);text-align:center;}
+.home-portal-title span {color:var(--blue);}
+@media(max-width:700px){
+ .home-masthead {grid-template-columns:minmax(0,1fr);gap:14px;}
+ .topbar .home-masthead .college-header-banner {grid-column:1;grid-row:1;}
+ .home-portal-title {grid-column:1;grid-row:2;font-size:24px;padding:0 0 8px;}
+ .home-portal-title br {display:none;}
+ .home-portal-title span::before {content:' ';}
+}

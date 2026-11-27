@@ -1,0 +1,84 @@
+COLLEGE LEAVE PORTAL - UPDATED PROJECT
+
+UPDATING YOUR EXISTING V2 PROJECT (keep your current database)
+
+1. In the terminal running your old project, press Ctrl+C.
+2. Make a backup copy of your old project folder. Also export your database
+   using MySQL Workbench: Server > Data Export > select your current database
+   > Export to Self-Contained File > Start Export.
+3. Extract this ZIP. Inside it is the full college-leave-portal-v2 folder.
+   Keep it separate from the old folder, for example:
+   D:\Codes\college-leave-portal-v2-updated
+4. Copy ONLY your old .env file into the new project's folder, beside
+   package.json. Keep the same DB_NAME, database credentials, email settings
+   and secret keys. The ZIP intentionally does not include your private .env.
+   Do not create a new database or re-register your existing users.
+5. Open that folder in File Explorer, click its address bar, type cmd, press Enter.
+6. Run these commands ONE AT A TIME. Wait for each to finish:
+
+   npm install
+   npm run db:update
+   npm start
+
+7. Open the APP_URL from your .env (usually http://localhost:3000).
+   Press Ctrl+Shift+R to load the updated JavaScript and CSS.
+8. Log in with your EXISTING account and password. Do not run create:admin again.
+
+If db:update reports an error, stop and fix that error before starting.
+It only creates the OD table; it never deletes accounts or leave records.
+It is safe to run again. An old nullable section column, if present, is left
+unused to preserve existing data. No form, API response or PDF uses Section.
+
+WHAT CHANGED
+- OD (On Duty): Apply for leave > Apply for OD (On Duty).
+- Required offer/invitation letter AND HOD permission letter, PDF/JPG/PNG,
+  maximum 2 MB each. Choose reason, organisation/event, dates and description.
+- Required declaration that college formalities were completed before applying.
+  This is the student's declaration; staff must check the documents.
+- Days are calculated inclusively as calendar days, including weekends.
+  MAX_LEAVE_DAYS in .env controls the maximum for normal leave and OD.
+- Class Advisor checks first; HOD gives the final decision. Admin monitors.
+- Authorised reviewers, admin and the student can download the two letters
+  from the application details. Other students/departments cannot download them.
+- Normal leave and OD approved-day counts are shown separately for the
+  submission month, based on approvals already recorded at submission time.
+- Final OD PDF contains OD details, monthly counts and both review stages.
+  Letters are separate downloads, not embedded in the certificate.
+- Section removed from registration, profile editing, lists and certificates.
+- Your supplied college banner is centred on Home. The public header uses
+  Student Leave Portal instead of repeating the college-name text.
+- Top-right Log out on all signed-in pages, including Home and Help.
+  Logout ends the session and returns to Home. Signed-out visitors do not
+  need a Logout button, so it is hidden until someone logs in.
+- Existing Final Status label, round student photo and custom profile labels kept.
+
+QUICK CHECK
+1. Open Home and check the banner at desktop and mobile widths.
+2. Register a test student: no Section field should appear.
+3. Ask the HOD to assign their Class Advisor, if not already assigned.
+4. Submit an OD with both letters and confirm the displayed day count.
+5. Class Advisor: open Leave requests > View; download and inspect both letters.
+6. Class Advisor approves; HOD then approves/rejects; student downloads final PDF.
+7. Check profile and student list: Study Year is present, Section is absent.
+8. Click top-right Log out: Home opens and a protected page requires login again.
+
+FRESH INSTALL ONLY (not needed for your existing database)
+Install Node.js 22+ and MySQL/MariaDB; start MySQL.
+Run npm install, then npm run setup. Edit the generated .env.
+Run npm run db:setup, npm run create:admin, then npm start.
+See docs/RUN_PROJECT.md for full setup and real email OTP settings.
+
+VALIDATION
+7 unit tests passed. 14 integration scenarios passed, including OD upload
+validation, document access, approvals, no-section registration/profile,
+monthly counts, logout session revocation and repeatable schema updates.
+All JavaScript syntax checks passed. Generated OD PDF visually checked.
+Automated browser layout checks could not run: the test browser crashed on
+launch in the build environment. Please complete the quick visual check above.
+
+DEVELOPER NOTES
+New files: src/routes/od.js, public/js/od.js, scripts/update-od.js,
+database/od-update.sql, public/assets/college-banner.png.
+No additional npm dependencies required.
+Documents use private database blobs. Image uploads are decoded/re-encoded;
+PDF validation is basic format checking, not a malware scan.

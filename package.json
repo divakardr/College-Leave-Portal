@@ -1,0 +1,35 @@
+{
+  "name": "college-leave-portal",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Student \u2192 Class Advisor \u2192 HOD leave approval; Admin monitoring and department management",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "db:setup": "node scripts/database.js",
+    "create:admin": "node scripts/create-staff.js admin",
+    "create:hod": "node scripts/create-staff.js hod",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/unit.test.js",
+    "test:integration": "node --test --test-concurrency=1 tests/integration.test.js",
+    "db:update": "node scripts/update-od.js"
+  },
+  "dependencies": {
+    "bcryptjs": "3.0.3",
+    "cookie-parser": "1.4.7",
+    "dotenv": "18.0.3",
+    "express": "5.2.1",
+    "express-rate-limit": "8.7.0",
+    "helmet": "8.3.0",
+    "jsonwebtoken": "9.0.3",
+    "multer": "2.4.0",
+    "mysql2": "3.24.4",
+    "nodemailer": "10.0.10",
+    "pdfkit": "0.20.2",
+    "sharp": "0.35.4"
+  }
+}
