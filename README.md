@@ -1,6 +1,6 @@
 For the October OD, no-Section, banner and Logout update, read START_HERE.txt first. Existing users: npm run db:update; keep your old .env and database.
 
-# College Leave Portal — V2
+# College Leave Portal 
 
 Student → Class Advisor → HOD (final decision). Admin monitors the college and creates department HODs.
 
